@@ -912,6 +912,8 @@ li { margin-bottom: 0.4em; }
 .completion-zone .quiz-card h4 {
   font-size: 1rem; font-weight: 800; color: var(--navy); margin: 22px 0 10px;
 }
+/* keep focused headings clear of the sticky nav + section bar */
+.quiz-card h3 { scroll-margin-top: 130px; }
 .quiz-card h3:focus { outline: none; }
 .quiz-card h3:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
 .completion-zone .quiz-card .quiz-sub { font-size: 0.85rem; color: var(--text-soft); font-weight: 600; }
