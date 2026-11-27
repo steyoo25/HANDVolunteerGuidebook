@@ -6,6 +6,8 @@
   <title>Module 1: Understanding Dementia | Duke HAND</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/progress.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
 </head>
 <body data-module="module1">
 
@@ -301,7 +303,9 @@
   <div class="completion-zone-inner">
     <h3>Ready to continue?</h3>
     <p>You've learned the fundamentals of dementia, brain health, and treatment approaches. This knowledge will help you provide compassionate, informed care in your volunteer work.</p>
-    <button id="mark-complete-btn" class="btn-complete">Mark Module Complete</button>
+    <div class="quiz-root" data-module="module1">
+      <noscript><p class="quiz-alert">The module quiz needs JavaScript. Please enable it to take the quiz.</p></noscript>
+    </div>
   </div>
 </section>
 
