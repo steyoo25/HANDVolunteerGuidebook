@@ -32,6 +32,10 @@
   --text-soft: #6B7685;
   --border: #DDD8D0;
   --border-light: #EDEAE4;
+  /* used by existing pages but previously undefined */
+  --text-secondary: var(--text-mid);
+  --text-tertiary: var(--text-soft);
+  --r-sm: 8px;
 
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
   --shadow:    0 4px 20px rgba(0,0,0,0.10);
@@ -866,3 +870,27 @@ li { margin-bottom: 0.4em; }
   .stages-table { grid-template-columns: 1fr; }
   .hero-stats { gap: 24px; }
 }
+
+/* ── Storage warning ────────────────────────────────────────── */
+.storage-warning {
+  background: #FFF4E5; color: #4A2800;
+  border-bottom: 2px solid var(--warm);
+  padding: 14px 24px; font-size: 0.92rem; line-height: 1.6;
+  text-align: center;
+}
+.storage-warning strong { color: #3D1500; }
+
+/* ── Certificate card (home) ────────────────────────────────── */
+.cert-card {
+  --accent: var(--navy);
+  max-width: 900px; margin: 24px auto 0;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  background: var(--bg-card); border: 2px dashed var(--border);
+  border-radius: var(--r-lg); padding: 22px 24px;
+}
+.cert-card.is-unlocked { border-style: solid; border-color: var(--gold); box-shadow: var(--shadow); }
+.cert-card-icon { font-size: 2rem; }
+.cert-card-text { flex: 1 1 280px; }
+.cert-card-text h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+.cert-card-text p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; }
+.cert-card-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
