@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Verify a Certificate | Duke HAND</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/quiz-data.js"></script>
+  <script src="js/cert-code.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span style="font-size: 1.3rem;">🤝</span>
+      <span>Duke HAND</span>
+      <span class="brand-badge">Guidebook</span>
+    </a>
+  </div>
+</nav>
+
+<section class="module-hero cert-hero">
+  <div class="container">
+    <h1>Verify a Certificate</h1>
+    <p class="subtitle">For Duke HAND execs: check that a submitted certificate's details match its verification code.</p>
+  </div>
+</section>
+
+<main class="cert-main">
+  <section class="cert-panel">
+    <h2>Enter the details from the certificate</h2>
+    <p>Copy each value exactly as it appears on the certificate. Capitalization and extra spaces in the name don't matter.</p>
+
+    <form id="verify-form" class="verify-form" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="v-name">Volunteer's full name</label>
+        <input id="v-name" type="text" required spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="v-date">Completion date</label>
+        <input id="v-date" type="date" required>
+      </div>
+      <fieldset>
+        <legend>Best quiz scores (%)</legend>
+        <div class="verify-grid" id="v-scores"></div>
+      </fieldset>
+      <div class="field">
+        <label for="v-code">Verification code</label>
+        <input id="v-code" type="text" required spellcheck="false" placeholder="HAND-XXXX-XXXX" aria-describedby="v-code-hint">
+        <span id="v-code-hint" class="cert-hint">Dashes and capitalization are optional.</span>
+      </div>
+      <div class="cert-actions">
+        <button type="submit" class="btn-complete">Check certificate</button>
+        <button type="reset" class="btn-secondary">Clear</button>
+      </div>
+    </form>
+
+    <div id="v-result" role="status" aria-live="polite"></div>
+
+    <p class="verify-note">
+      Everything on this page runs in your browser; nothing is sent anywhere.
+      A matching code means the name, date and scores weren't casually edited after the certificate was made.
+      It is not tamper-proof: someone who reads this site's code could generate a valid code, so use it as a sanity check alongside your own records.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  Duke HAND Program 2026 • <strong>For Volunteer Use Only</strong>
+</footer>
+
+<script>
+  (function () {
+    const MODULE_IDS = ['module1', 'module2', 'module3', 'module4'];
+    const scoresBox = document.getElementById('v-scores');
+    MODULE_IDS.forEach((id, i) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'field';
+      const label = document.createElement('label');
+      label.htmlFor = 'v-score-' + (i + 1);
+      label.textContent = 'Module ' + (i + 1) + ': ' + window.HAND_QUIZZES[id].title;
+      const input = document.createElement('input');
+      input.id = 'v-score-' + (i + 1);
+      input.type = 'number'; input.min = '0'; input.max = '100'; input.step = '1';
+      input.inputMode = 'numeric'; input.required = true;
+      wrap.append(label, input);
+      scoresBox.appendChild(wrap);
+    });
+
+    const form = document.getElementById('verify-form');
+    const result = document.getElementById('v-result');
+
+    function show(match, title, detail) {
+      result.className = 'verify-result ' + (match ? 'is-match' : 'is-nomatch');
+      result.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = title;
+      const p = document.createElement('p');
+      p.textContent = detail;
+      result.append(strong, p);
+    }
+
+    form.addEventListener('reset', () => { result.className = ''; result.innerHTML = ''; });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('v-name').value;
+      const date = document.getElementById('v-date').value; // YYYY-MM-DD
+      const code = document.getElementById('v-code').value;
+      const scoreInputs = MODULE_IDS.map((_, i) => document.getElementById('v-score-' + (i + 1)));
+      const scores = scoreInputs.map(inp => inp.value.replace('%', '').trim());
+
+      const missing = [];
+      if (!name.trim()) missing.push('name');
+      if (!date) missing.push('completion date');
+      scores.forEach((s, i) => {
+        if (s === '' || isNaN(Number(s)) || Number(s) < 0 || Number(s) > 100) missing.push('Module ' + (i + 1) + ' score');
+      });
+      if (!code.trim()) missing.push('verification code');
+      if (missing.length) {
+        show(false, 'Some details are missing or invalid', 'Please check: ' + missing.join(', ') + '.');
+        return;
+      }
+
+      const expected = HandCert.makeCertCode(name, date, scores.map(Number));
+      if (HandCert.codesMatch(code, expected)) {
+        show(true, '✓ Match', 'The name, date and scores match verification code ' + expected + '.');
+      } else {
+        show(false, '✗ No match',
+          'These details do not produce the code entered. Double-check each value against the certificate ' +
+          '(especially the date and scores). If they are all correct, the certificate may have been edited.');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
