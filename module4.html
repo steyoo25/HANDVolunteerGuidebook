@@ -6,6 +6,8 @@
   <title>Module 4: Arts & Crafts | Duke HAND</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/progress.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
 </head>
 <body data-module="module4">
 
@@ -22,6 +24,7 @@
       <a href="module2.html">Music</a>
       <a href="module3.html">Timeslips</a>
       <a href="module4.html" class="active">Arts & Crafts</a>
+      <a href="certificate.html">Certificate</a>
     </div>
     <div class="nav-progress">
       <div class="nav-progress-bar">
@@ -273,7 +276,9 @@
   <div class="completion-zone-inner">
     <h3>Congratulations on completing all 4 modules!</h3>
     <p>You now have comprehensive training in dementia care, music therapy, creative storytelling, and meaningful craft activities. You're fully prepared to make a real difference in the lives of residents at Duke HAND. Thank you for your commitment to compassionate volunteer work!</p>
-    <button id="mark-complete-btn" class="btn-complete">Mark Module Complete</button>
+    <div class="quiz-root" data-module="module4">
+      <noscript><p class="quiz-alert">The module quiz needs JavaScript. Please enable it to take the quiz.</p></noscript>
+    </div>
   </div>
 </section>
 

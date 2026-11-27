@@ -32,6 +32,10 @@
   --text-soft: #6B7685;
   --border: #DDD8D0;
   --border-light: #EDEAE4;
+  /* used by existing pages but previously undefined */
+  --text-secondary: var(--text-mid);
+  --text-tertiary: var(--text-soft);
+  --r-sm: 8px;
 
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
   --shadow:    0 4px 20px rgba(0,0,0,0.10);
@@ -865,4 +869,235 @@ li { margin-bottom: 0.4em; }
   .modules-grid { grid-template-columns: 1fr; }
   .stages-table { grid-template-columns: 1fr; }
   .hero-stats { gap: 24px; }
+}
+
+/* ── Storage warning ────────────────────────────────────────── */
+.storage-warning {
+  background: #FFF4E5; color: #4A2800;
+  border-bottom: 2px solid var(--warm);
+  padding: 14px 24px; font-size: 0.92rem; line-height: 1.6;
+  text-align: center;
+}
+.storage-warning strong { color: #3D1500; }
+
+/* ── Certificate card (home) ────────────────────────────────── */
+.cert-card {
+  --accent: var(--navy);
+  max-width: 900px; margin: 24px auto 0;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  background: var(--bg-card); border: 2px dashed var(--border);
+  border-radius: var(--r-lg); padding: 22px 24px;
+}
+.cert-card.is-unlocked { border-style: solid; border-color: var(--gold); box-shadow: var(--shadow); }
+.cert-card-icon { font-size: 2rem; }
+.cert-card-text { flex: 1 1 280px; }
+.cert-card-text h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+.cert-card-text p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; }
+.cert-card-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+/* ── Module Quiz ────────────────────────────────────────────── */
+.completion-zone-inner { max-width: 720px; }
+.quiz-root { margin-top: 8px; }
+.quiz-card {
+  background: var(--bg-white); color: var(--text);
+  border-radius: var(--r-lg); padding: 28px;
+  text-align: left; box-shadow: var(--shadow-lg);
+}
+.completion-zone .quiz-card h3 {
+  font-size: 1.3rem; color: var(--navy); margin-bottom: 10px;
+}
+.completion-zone .quiz-card p {
+  color: var(--text-mid); font-size: 0.97rem; margin-bottom: 14px;
+}
+.completion-zone .quiz-card h4 {
+  font-size: 1rem; font-weight: 800; color: var(--navy); margin: 22px 0 10px;
+}
+/* keep focused headings clear of the sticky nav + section bar */
+.quiz-card h3 { scroll-margin-top: 130px; }
+.quiz-card h3:focus { outline: none; }
+.quiz-card h3:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+.completion-zone .quiz-card .quiz-sub { font-size: 0.85rem; color: var(--text-soft); font-weight: 600; }
+.completion-zone .quiz-card .quiz-status { font-weight: 700; color: var(--text); }
+.completion-zone .quiz-card .quiz-status.passed { color: var(--green); }
+.completion-zone .quiz-card .quiz-alert,
+.quiz-alert {
+  background: #FDF0EE; color: #6B1A0A;
+  border-left: 4px solid var(--rose);
+  padding: 12px 16px; border-radius: 8px; font-weight: 600;
+}
+.quiz-question {
+  border: 1px solid var(--border); border-radius: var(--r);
+  padding: 16px 18px 10px; margin: 0 0 16px;
+}
+.quiz-question legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; }
+.quiz-question .quiz-option { clear: both; }
+.quiz-qnum {
+  display: block; font-size: 0.75rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue);
+}
+.quiz-qtext { display: block; font-weight: 700; font-size: 1rem; color: var(--text); line-height: 1.45; margin-top: 2px; }
+.quiz-option {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 12px; margin: 8px 0;
+  border: 2px solid var(--border-light); border-radius: 10px;
+  cursor: pointer; font-size: 0.95rem; color: var(--text-mid); line-height: 1.45;
+}
+.quiz-option:hover { border-color: var(--border); background: var(--bg); }
+.quiz-option input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--navy); }
+.quiz-option:has(input:checked) { border-color: var(--navy); background: #EEF2FA; color: var(--text); }
+.quiz-option:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.quiz-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.btn-complete:focus-visible, .btn-secondary:focus-visible, .btn-start:focus-visible {
+  outline: 3px solid var(--blue); outline-offset: 3px;
+}
+.btn-secondary {
+  display: inline-block; padding: 12px 24px;
+  background: var(--bg-white); color: var(--navy);
+  border: 2px solid var(--navy); border-radius: 12px;
+  font: inherit; font-size: 0.95rem; font-weight: 700;
+  text-decoration: none; cursor: pointer; transition: var(--transition);
+}
+.btn-secondary:hover { background: #EEF2FA; }
+a.btn-complete { text-decoration: none; }
+.quiz-results.is-pass h3 { color: var(--green) !important; }
+.quiz-results.is-fail h3 { color: var(--rose) !important; }
+.quiz-review { padding-left: 0; list-style: none; }
+.quiz-review li {
+  border: 1px solid var(--border-light); border-left: 4px solid var(--rose);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+}
+.completion-zone .quiz-card .quiz-review p { margin-bottom: 6px; font-size: 0.92rem; }
+.completion-zone .quiz-card .quiz-review-q { font-weight: 700; color: var(--text); }
+.completion-zone .quiz-card .quiz-review-correct strong { color: var(--green); }
+.completion-zone .quiz-card .quiz-review-yours strong { color: var(--rose); }
+.completion-zone .quiz-card .quiz-review-why { color: var(--text-mid); font-style: italic; margin-bottom: 0; }
+@media (max-width: 540px) {
+  .completion-zone { padding: 48px 16px; }
+  .quiz-card { padding: 20px 16px; }
+  .quiz-question { padding: 12px 12px 6px; }
+  .quiz-actions > * { flex: 1 1 100%; text-align: center; }
+  #completion-toast { left: 16px; right: 16px; bottom: 16px; }
+}
+
+/* ── Certificate & Verify pages ─────────────────────────────── */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+.cert-hero { background: linear-gradient(135deg, var(--navy) 0%, #0A2A6E 40%, #1A4099 100%); }
+.cert-main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 64px; }
+.cert-panel {
+  background: var(--bg-white); border: 1px solid var(--border-light);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+  padding: 28px;
+}
+.cert-panel > h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.cert-panel > p { color: var(--text-mid); margin-bottom: 14px; }
+.cert-status-list { list-style: none; padding: 0; margin: 16px 0 24px; }
+.cert-status-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; margin: 0 0 8px;
+  border: 1px solid var(--border-light); border-left: 4px solid var(--border); border-radius: 10px;
+}
+.cert-status-list li.is-passed { border-left-color: var(--green); }
+.cert-status-list a { color: var(--navy); font-weight: 700; }
+.cert-status-label { font-size: 0.85rem; font-weight: 700; color: var(--text-soft); }
+.cert-status-list li.is-passed .cert-status-label { color: var(--green); }
+.cert-back { --accent: var(--navy); }
+
+.cert-form, .verify-form { display: grid; gap: 6px; max-width: 480px; margin: 8px 0 20px; }
+.cert-form label, .verify-form label { font-weight: 700; color: var(--text); font-size: 0.92rem; }
+.cert-form input, .verify-form input {
+  font: inherit; font-size: 1.05rem; color: var(--text);
+  padding: 10px 14px; border: 2px solid var(--border); border-radius: 10px;
+  background: #fff; width: 100%;
+}
+.cert-form input:focus-visible, .verify-form input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--navy); }
+.cert-hint { font-size: 0.85rem; color: var(--text-soft); }
+.cert-panel .cert-hint a { color: var(--blue); font-weight: 600; }
+.cert-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 12px; }
+.cert-actions .btn-complete { font: inherit; font-weight: 800; padding: 12px 24px; }
+.btn-secondary:disabled { opacity: 0.6; cursor: progress; }
+
+.cert-frame { margin-top: 24px; }
+.certificate {
+  container-type: inline-size;
+  aspect-ratio: 11 / 8.5; width: 100%;
+  background: #fff; color: var(--text);
+  border: 0.75cqw solid var(--navy);
+  padding: 1.6cqw;
+  box-shadow: var(--shadow-lg);
+}
+.cert-inner {
+  height: 100%; border: 0.2cqw solid var(--gold);
+  padding: 4cqw 7cqw 3cqw;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  text-align: center;
+}
+.cert-inner p { margin: 0; }
+.cert-org { font-size: 2.9cqw; font-weight: 800; color: var(--navy); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+.cert-org-full { font-size: 1.5cqw; color: var(--text-mid); font-weight: 500; }
+.cert-title { font-family: 'Merriweather', Georgia, serif; font-size: 4.2cqw; font-weight: 700; color: var(--navy); line-height: 1.15; border-top: 0.25cqw solid var(--gold); padding-top: 1.6cqw; }
+.cert-presented { font-family: 'Merriweather', Georgia, serif; font-style: italic; font-size: 1.9cqw; color: var(--text-mid); }
+.cert-name {
+  font-family: 'Merriweather', Georgia, serif; font-weight: 700;
+  font-size: 5cqw; line-height: 1.15; color: var(--text);
+  border-bottom: 0.15cqw solid var(--border); padding: 0 3cqw 0.6cqw;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.cert-name.is-long { font-size: 3.8cqw; }
+.cert-name.is-xlong { font-size: 2.8cqw; }
+.cert-statement { font-size: 1.9cqw; font-weight: 500; }
+.cert-scores { width: 78%; border-collapse: collapse; font-size: 1.6cqw; }
+.cert-scores thead th {
+  font-size: 1.2cqw; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid);
+  border-bottom: 0.15cqw solid var(--navy); padding: 0 1cqw 0.5cqw; text-align: left;
+}
+.cert-scores thead th:last-child, .cert-scores td { text-align: right; }
+.cert-scores tbody th { font-weight: 600; text-align: left; padding: 0.55cqw 1cqw; }
+.cert-scores td { font-weight: 800; color: var(--navy); padding: 0.55cqw 1cqw; }
+.cert-scores tbody tr { border-bottom: 0.1cqw solid var(--border-light); }
+.cert-meta { display: flex; justify-content: center; gap: 10cqw; }
+.cert-meta > div { display: flex; flex-direction: column; gap: 0.3cqw; font-size: 2.1cqw; font-weight: 700; }
+.cert-meta-label { font-size: 1.2cqw; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mid); }
+.cert-code { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.04em; }
+.cert-submit { font-size: 1.5cqw; font-weight: 600; color: var(--navy); }
+
+.verify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; max-width: 720px; }
+.verify-form { max-width: 720px; gap: 16px; }
+.verify-form .field { display: grid; gap: 6px; min-width: 0; }
+.verify-form fieldset { min-width: 0; border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+.verify-form legend { font-weight: 800; color: var(--navy); padding: 0 6px; }
+.verify-result { margin-top: 20px; padding: 16px 18px; border-radius: 10px; font-weight: 600; border-left: 5px solid; }
+.verify-result.is-match { background: #E6F5EC; border-color: var(--green); color: #0A3018; }
+.verify-result.is-nomatch { background: #FDF0EE; border-color: var(--rose); color: #6B1A0A; }
+.verify-result p { margin: 4px 0 0; font-weight: 400; }
+.verify-note { font-size: 0.85rem; color: var(--text-soft); margin-top: 20px; }
+
+@media (max-width: 540px) {
+  /* nav overflowed by a few px once the label read "100%" */
+  .nav-inner { padding: 0 16px; gap: 12px; }
+  .nav-progress-bar { width: 56px; }
+  .cert-main { padding: 24px 16px 48px; }
+  .cert-panel { padding: 20px 16px; }
+  .cert-actions > * { flex: 1 1 100%; text-align: center; }
+}
+
+/* ── Print: certificate only, one landscape page ────────────── */
+/* (the landscape @page rule lives in certificate.html so other pages print normally) */
+@media print {
+  html, body { background: #fff !important; }
+  .site-nav, .cert-hero, .site-footer, .storage-warning, #completion-toast,
+  .cert-panel > :not(#cert-output), #cert-output > :not(.cert-frame), noscript {
+    display: none !important;
+  }
+  .cert-main, .cert-panel, .cert-frame {
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+    box-shadow: none !important; max-width: none !important; background: none !important;
+  }
+  .certificate {
+    width: 10.3in; height: 7.8in; aspect-ratio: auto;
+    box-shadow: none; break-inside: avoid; page-break-inside: avoid;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
 }

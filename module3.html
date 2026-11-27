@@ -6,6 +6,8 @@
   <title>Module 3: Timeslips | Duke HAND</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/progress.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
 </head>
 <body data-module="module3">
 
@@ -22,6 +24,7 @@
       <a href="module2.html">Music</a>
       <a href="module3.html" class="active">Timeslips</a>
       <a href="module4.html">Arts & Crafts</a>
+      <a href="certificate.html">Certificate</a>
     </div>
     <div class="nav-progress">
       <div class="nav-progress-bar">
@@ -298,7 +301,9 @@
   <div class="completion-zone-inner">
     <h3>You've learned the Timeslips method!</h3>
     <p>You now understand how to facilitate creative storytelling that honors residents' imaginations and gives them agency. You're ready to run creative engagement sessions that make a real difference.</p>
-    <button id="mark-complete-btn" class="btn-complete">Mark Module Complete</button>
+    <div class="quiz-root" data-module="module3">
+      <noscript><p class="quiz-alert">The module quiz needs JavaScript. Please enable it to take the quiz.</p></noscript>
+    </div>
   </div>
 </section>
 
