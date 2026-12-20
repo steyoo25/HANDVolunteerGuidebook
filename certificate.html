@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Completion Certificate | Duke HAND</title>
   <link rel="stylesheet" href="css/styles.css">
-  <style>@page { size: letter landscape; margin: 0.35in; }</style>
   <script src="js/progress.js"></script>
   <script src="js/quiz-data.js"></script>
   <script src="js/cert-code.js"></script>
@@ -63,20 +62,22 @@
   <!-- Shown once all four are passed -->
   <section id="cert-unlocked" class="cert-panel" hidden>
     <h2>You've passed all four modules 🎉</h2>
-    <p>Type your full name to create your certificate. Your name is only used on this page: it is not saved or sent anywhere.</p>
+    <p>Type your full name to create your certificate.</p>
     <form id="cert-form" class="cert-form" autocomplete="off">
       <label for="cert-name">Full name</label>
       <input id="cert-name" name="cert-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="cert-name-hint" required>
-      <p id="cert-name-hint" class="cert-hint">Use the name the club has on file for you.</p>
+      <p id="cert-name-hint" class="cert-hint">Use the name the club has on file for you. You can't change it after you confirm.</p>
+      <div class="cert-actions" id="cert-confirm-actions">
+        <button type="submit" class="btn-complete">Confirm name</button>
+      </div>
     </form>
 
     <div id="cert-output" hidden>
       <div class="cert-actions">
-        <button type="button" id="cert-print" class="btn-complete">Print / Save as PDF</button>
-        <button type="button" id="cert-download" class="btn-secondary">Download as image</button>
+        <button type="button" id="cert-download" class="btn-complete">Download as image</button>
         <a id="cert-email" class="btn-secondary" href="#">Email the club</a>
       </div>
-      <p class="cert-hint">To submit: save the certificate as a PDF (choose "Save as PDF" in the print dialog) or download it as an image, then email it to <a id="cert-email-inline" href="#"></a>. "Email the club" opens a draft in your email app with your details filled in; remember to attach the file.</p>
+      <p class="cert-hint">To submit: download your certificate as an image, then email it to <a id="cert-email-inline" href="#"></a>. "Email the club" opens a draft in your email app with your details filled in; remember to attach the image.</p>
 
       <div class="cert-frame">
         <article id="certificate" class="certificate" aria-label="Certificate of completion">

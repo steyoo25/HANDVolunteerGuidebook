@@ -1016,6 +1016,7 @@ a.btn-complete { text-decoration: none; }
   background: #fff; width: 100%;
 }
 .cert-form input:focus-visible, .verify-form input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--navy); }
+.cert-form input[readonly] { background: #F3F1EC; color: var(--text); cursor: default; }
 .cert-hint { font-size: 0.85rem; color: var(--text-soft); }
 .cert-panel .cert-hint a { color: var(--blue); font-weight: 600; }
 .cert-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 12px; }
@@ -1075,6 +1076,8 @@ a.btn-complete { text-decoration: none; }
 .verify-result.is-match { background: #E6F5EC; border-color: var(--green); color: #0A3018; }
 .verify-result.is-nomatch { background: #FDF0EE; border-color: var(--rose); color: #6B1A0A; }
 .verify-result p { margin: 4px 0 0; font-weight: 400; }
+.verify-result ul { margin: 8px 0 0; padding-left: 20px; font-weight: 400; }
+.verify-form fieldset[hidden], .cert-actions[hidden] { display: none; }
 .verify-note { font-size: 0.85rem; color: var(--text-soft); margin-top: 20px; }
 
 @media (max-width: 540px) {

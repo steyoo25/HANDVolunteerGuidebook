@@ -1,13 +1,17 @@
 /* ============================================================
    DUKE HAND VOLUNTEER GUIDEBOOK — Certificate Page
-   The volunteer's name is read from the input on this page only. It is
-   never written to storage and never sent over the network.
+   The volunteer confirms their name once; it is then saved in this
+   browser (CERT_NAME_KEY) and can't be changed on this page, so one set of
+   quiz results can't be turned into certificates for several names.
+   Clearing site data resets it, but that also clears the quiz results.
+   The name is never sent over the network.
    ============================================================ */
 
 const CLUB_EMAIL = 'ananya.pinnamaneni@duke.edu';
 // Exactly as written on the home page (index.html, "About Duke HAND").
 const ORG_SHORT_NAME = 'Duke HAND';
 const ORG_FULL_NAME = 'Duke Helping Hands for Alzheimer\'s and other Neurological Disorders';
+const CERT_NAME_KEY = 'duke-hand-cert-name';
 const CERT_STATEMENT = 'has completed the Duke HAND online volunteer training modules.';
 
 function formatLongDate(iso) {
@@ -71,8 +75,22 @@ document.addEventListener('DOMContentLoaded', function () {
     tbody.appendChild(tr);
   });
 
+  function cleanName(s) {
+    return String(s || '').trim().replace(/\s+/g, ' ');
+  }
+
+  let lockedName = cleanName(readJSON(CERT_NAME_KEY, {}).name);
+
   function currentName() {
-    return nameInput.value.trim().replace(/\s+/g, ' ');
+    return lockedName;
+  }
+
+  function lockForm() {
+    nameInput.value = lockedName;
+    nameInput.readOnly = true;
+    nameInput.setAttribute('aria-readonly', 'true');
+    document.getElementById('cert-confirm-actions').hidden = true;
+    document.getElementById('cert-name-hint').textContent = 'Your name is confirmed.';
   }
 
   function update() {
@@ -105,9 +123,21 @@ document.addEventListener('DOMContentLoaded', function () {
       '&body=' + encodeURIComponent(lines.join('\n'));
   }
 
-  nameInput.addEventListener('input', update);
-  document.getElementById('cert-form').addEventListener('submit', e => { e.preventDefault(); update(); });
-  document.getElementById('cert-print').addEventListener('click', () => window.print());
+  document.getElementById('cert-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (lockedName) return;
+    const name = cleanName(nameInput.value);
+    if (!name) { nameInput.focus(); return; }
+    if (!window.confirm('Your certificate will say:\n\n' + name + '\n\nYou can\'t change this name later. Continue?')) return;
+    if (!writeJSON(CERT_NAME_KEY, { name })) {
+      alert('Sorry, your name could not be saved in this browser. Please allow site data for this page and try again.');
+      return;
+    }
+    lockedName = name;
+    lockForm();
+    update();
+    output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   document.getElementById('cert-download').addEventListener('click', async function () {
     const btn = this;
     btn.disabled = true;
@@ -123,8 +153,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  update();
-  nameInput.focus();
+  if (lockedName) {
+    lockForm();
+    update();
+  } else {
+    nameInput.focus();
+  }
 
   function renderLocked() {
     const list = document.getElementById('cert-status-list');

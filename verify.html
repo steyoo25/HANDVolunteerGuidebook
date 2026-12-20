@@ -24,14 +24,14 @@
 <section class="module-hero cert-hero">
   <div class="container">
     <h1>Verify a Certificate</h1>
-    <p class="subtitle">For Duke HAND execs: check that a submitted certificate's details match its verification code.</p>
+    <p class="subtitle">For Duke HAND execs: check that a submitted certificate's name matches its verification code.</p>
   </div>
 </section>
 
 <main class="cert-main">
   <section class="cert-panel">
     <h2>Enter the details from the certificate</h2>
-    <p>Copy each value exactly as it appears on the certificate. Capitalization and extra spaces in the name don't matter.</p>
+    <p>Type the volunteer's name and the verification code exactly as they appear on the certificate. Capitalization and extra spaces don't matter.</p>
 
     <form id="verify-form" class="verify-form" autocomplete="off" novalidate>
       <div class="field">
@@ -39,18 +39,19 @@
         <input id="v-name" type="text" required spellcheck="false">
       </div>
       <div class="field">
-        <label for="v-date">Completion date</label>
-        <input id="v-date" type="date" required>
-      </div>
-      <fieldset>
-        <legend>Best quiz scores (%)</legend>
-        <div class="verify-grid" id="v-scores"></div>
-      </fieldset>
-      <div class="field">
         <label for="v-code">Verification code</label>
-        <input id="v-code" type="text" required spellcheck="false" placeholder="HAND-XXXX-XXXX" aria-describedby="v-code-hint">
+        <input id="v-code" type="text" required spellcheck="false" placeholder="HAND-XXXX-XXXX-XXXX" aria-describedby="v-code-hint">
         <span id="v-code-hint" class="cert-hint">Dashes and capitalization are optional.</span>
       </div>
+      <fieldset id="v-legacy" hidden>
+        <legend>Older certificate</legend>
+        <p class="cert-hint">This is an older 8-character code. Checking it also needs the completion date and the four scores from the certificate.</p>
+        <div class="field">
+          <label for="v-date">Completion date</label>
+          <input id="v-date" type="date">
+        </div>
+        <div class="verify-grid" id="v-scores"></div>
+      </fieldset>
       <div class="cert-actions">
         <button type="submit" class="btn-complete">Check certificate</button>
         <button type="reset" class="btn-secondary">Clear</button>
@@ -61,7 +62,7 @@
 
     <p class="verify-note">
       Everything on this page runs in your browser; nothing is sent anywhere.
-      A matching code means the name, date and scores weren't casually edited after the certificate was made.
+      A match means the name, date and scores weren't casually edited after the certificate was made.
       It is not tamper-proof: someone who reads this site's code could generate a valid code, so use it as a sanity check alongside your own records.
     </p>
   </section>
@@ -74,25 +75,33 @@
 <script>
   (function () {
     const MODULE_IDS = ['module1', 'module2', 'module3', 'module4'];
+    const titles = MODULE_IDS.map(id => window.HAND_QUIZZES[id].title);
     const scoresBox = document.getElementById('v-scores');
-    MODULE_IDS.forEach((id, i) => {
+    titles.forEach((title, i) => {
       const wrap = document.createElement('div');
       wrap.className = 'field';
       const label = document.createElement('label');
       label.htmlFor = 'v-score-' + (i + 1);
-      label.textContent = 'Module ' + (i + 1) + ': ' + window.HAND_QUIZZES[id].title;
+      label.textContent = 'Module ' + (i + 1) + ' score (%)';
       const input = document.createElement('input');
       input.id = 'v-score-' + (i + 1);
       input.type = 'number'; input.min = '0'; input.max = '100'; input.step = '1';
-      input.inputMode = 'numeric'; input.required = true;
+      input.inputMode = 'numeric';
       wrap.append(label, input);
       scoresBox.appendChild(wrap);
     });
 
     const form = document.getElementById('verify-form');
     const result = document.getElementById('v-result');
+    const legacyBox = document.getElementById('v-legacy');
+    const codeInput = document.getElementById('v-code');
 
-    function show(match, title, detail) {
+    function formatLongDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function show(match, title, detail, lines) {
       result.className = 'verify-result ' + (match ? 'is-match' : 'is-nomatch');
       result.innerHTML = '';
       const strong = document.createElement('strong');
@@ -100,37 +109,75 @@
       const p = document.createElement('p');
       p.textContent = detail;
       result.append(strong, p);
+      if (lines) {
+        const ul = document.createElement('ul');
+        lines.forEach(text => { const li = document.createElement('li'); li.textContent = text; ul.appendChild(li); });
+        result.appendChild(ul);
+      }
     }
 
-    form.addEventListener('reset', () => { result.className = ''; result.innerHTML = ''; });
+    function isLegacy() {
+      return HandCert.readCertCode('', codeInput.value).status === 'legacy';
+    }
+    codeInput.addEventListener('input', () => { legacyBox.hidden = !isLegacy(); });
+
+    form.addEventListener('reset', () => {
+      result.className = ''; result.innerHTML = ''; legacyBox.hidden = true;
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('v-name').value;
-      const date = document.getElementById('v-date').value; // YYYY-MM-DD
-      const code = document.getElementById('v-code').value;
-      const scoreInputs = MODULE_IDS.map((_, i) => document.getElementById('v-score-' + (i + 1)));
-      const scores = scoreInputs.map(inp => inp.value.replace('%', '').trim());
+      const code = codeInput.value;
 
       const missing = [];
       if (!name.trim()) missing.push('name');
-      if (!date) missing.push('completion date');
-      scores.forEach((s, i) => {
-        if (s === '' || isNaN(Number(s)) || Number(s) < 0 || Number(s) > 100) missing.push('Module ' + (i + 1) + ' score');
-      });
       if (!code.trim()) missing.push('verification code');
       if (missing.length) {
-        show(false, 'Some details are missing or invalid', 'Please check: ' + missing.join(', ') + '.');
+        show(false, 'Some details are missing', 'Please enter the ' + missing.join(' and ') + '.');
         return;
       }
 
-      const expected = HandCert.makeCertCode(name, date, scores.map(Number));
-      if (HandCert.codesMatch(code, expected)) {
-        show(true, '✓ Match', 'The name, date and scores match verification code ' + expected + '.');
+      const r = HandCert.readCertCode(name, code);
+
+      if (r.status === 'valid') {
+        show(true, '✓ Match',
+          'This code belongs to this name. Check that the certificate shows the same date and scores:',
+          ['Completion date: ' + formatLongDate(r.date)].concat(
+            r.scores.map((s, i) => 'Module ' + (i + 1) + ' (' + titles[i] + '): ' + s + '%')));
+        return;
+      }
+      if (r.status === 'malformed') {
+        show(false, '✗ Not a valid code',
+          'Codes look like HAND-XXXX-XXXX-XXXX. Double-check the code against the certificate.');
+        return;
+      }
+      if (r.status === 'mismatch') {
+        show(false, '✗ No match',
+          'This code does not belong to this name. Double-check the spelling of the name and the code. ' +
+          'If both are correct, the certificate may have been edited.');
+        return;
+      }
+
+      // Older 8-character code: needs the date and scores too.
+      legacyBox.hidden = false;
+      const date = document.getElementById('v-date').value;
+      const scores = MODULE_IDS.map((_, i) => document.getElementById('v-score-' + (i + 1)).value.replace('%', '').trim());
+      const bad = [];
+      if (!date) bad.push('completion date');
+      scores.forEach((s, i) => {
+        if (s === '' || isNaN(Number(s)) || Number(s) < 0 || Number(s) > 100) bad.push('Module ' + (i + 1) + ' score');
+      });
+      if (bad.length) {
+        show(false, 'Older certificate: more details needed', 'Please enter: ' + bad.join(', ') + '.');
+        return;
+      }
+      if (HandCert.legacyCodeMatches(code, name, date, scores.map(Number))) {
+        show(true, '✓ Match', 'The name, date and scores match this older verification code.');
       } else {
         show(false, '✗ No match',
-          'These details do not produce the code entered. Double-check each value against the certificate ' +
-          '(especially the date and scores). If they are all correct, the certificate may have been edited.');
+          'These details do not produce the code entered. Double-check each value against the certificate. ' +
+          'If they are all correct, the certificate may have been edited.');
       }
     });
   })();

@@ -8,6 +8,8 @@
                              attempts: <int>}}
                              best score and first pass date per module; used by
                              the certificate.
+     duke-hand-cert-name     {name: 'Full Name'}; confirmed once on the certificate
+                             page, then read-only there.
    Nothing here is ever sent anywhere.
    ============================================================ */
 
